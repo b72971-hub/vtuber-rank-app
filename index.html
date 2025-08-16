@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>VTuber 랭킹</title>
+</head>
+<body>
+    <h1>VTuber 데이터 가져오기</h1>
+    <button id="fetchButton">데이터 불러오기</button>
+    <pre id="result"></pre>
+
+    <script>
+        const fetchButton = document.getElementById('fetchButton');
+        const resultArea = document.getElementById('result');
+
+        fetchButton.addEventListener('click', async () => {
+            try {
+                // 우리 Cloudflare 서버리스 함수의 주소인 '/functions/youtube'를 호출합니다.
+                const response = await fetch('/functions/youtube');
+                
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                // 받아온 데이터를 예쁘게 JSON 문자열로 변환해서 화면에 표시
+                resultArea.textContent = JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                resultArea.textContent = `Error: ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>
